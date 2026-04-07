@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Gmail Auth Fixed</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <h1>Mini Gmail</h1>
+      <p class="muted">Netlify + Supabase</p>
+
+      <div class="nav-group" id="guestActions">
+        <button id="openLoginBtn">Open Login</button>
+        <button id="openSignupBtn" class="secondary">Open Sign Up</button>
+      </div>
+
+      <div class="nav-group hidden" id="userActions">
+        <button id="refreshInboxBtn">Refresh Inbox</button>
+        <button id="toggleComposeBtn" class="secondary">Compose</button>
+        <button id="logoutBtn" class="danger">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-grid">
+      <section class="panel auth-panel" id="authPanel">
+        <div class="tabs">
+          <button class="tab active" id="loginTabBtn" type="button">Login</button>
+          <button class="tab" id="signupTabBtn" type="button">Sign Up</button>
+        </div>
+
+        <form id="loginForm" class="stack">
+          <h2>Login</h2>
+          <input type="email" id="loginEmail" placeholder="Email" required />
+          <input type="password" id="loginPassword" placeholder="Password" required />
+          <button type="submit">Login</button>
+          <div id="loginStatus" class="status"></div>
+        </form>
+
+        <form id="signupForm" class="stack hidden">
+          <h2>Create Account</h2>
+          <input type="text" id="signupName" placeholder="Full name" required />
+          <input type="email" id="signupEmail" placeholder="Email" required />
+          <input type="password" id="signupPassword" placeholder="Password (min 6 chars)" required />
+          <button type="submit">Sign Up</button>
+          <div id="signupStatus" class="status"></div>
+        </form>
+      </section>
+
+      <section class="panel inbox-panel hidden" id="inboxPanel">
+        <div class="panel-head">
+          <h2>Inbox</h2>
+          <span class="badge" id="userBadge"></span>
+        </div>
+        <div id="inboxStatus" class="status"></div>
+        <div id="inboxList" class="mail-list">
+          <p class="muted">Login first to load emails.</p>
+        </div>
+      </section>
+
+      <section class="panel reader-panel hidden" id="readerPanel">
+        <div class="panel-head">
+          <h2>Email Reader</h2>
+        </div>
+        <div id="reader">
+          <p class="muted">Select an email to read.</p>
+        </div>
+      </section>
+
+      <section class="panel compose-panel hidden" id="composePanel">
+        <div class="panel-head">
+          <h2>Compose Email</h2>
+        </div>
+        <form id="composeForm" class="stack">
+          <input type="email" id="to" placeholder="To" required />
+          <input type="text" id="subject" placeholder="Subject" required />
+          <textarea id="message" rows="10" placeholder="Write your email..." required></textarea>
+          <button type="submit">Send Email</button>
+          <div id="composeStatus" class="status"></div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

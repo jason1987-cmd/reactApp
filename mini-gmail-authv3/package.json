@@ -1,0 +1,14 @@
+{
+  "name": "mini-gmail-auth-fixed",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mini Gmail with fixed signup/signin flow for Netlify + Supabase",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "imap-simple": "^5.1.0",
+    "mailparser": "^3.7.2",
+    "nodemailer": "^6.9.16"
+  }
+}
